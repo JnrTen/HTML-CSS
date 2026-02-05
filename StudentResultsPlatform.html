@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduResults AI - Student Results Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>EduResults<span>AI</span></h1>
+            </div>
+            <div class="auth-buttons">
+                <button class="login-btn" id="showLogin">Login</button>
+                <button class="signup-btn" id="showSignup">Sign Up</button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Login/Signup Container -->
+    <div class="container login-container" id="loginContainer">
+        <div class="login-box">
+            <div class="login-tabs">
+                <div class="login-tab active" id="loginTab">Login</div>
+                <div class="login-tab" id="signupTab">Sign Up</div>
+            </div>
+            
+            <!-- Login Form -->
+            <div class="login-form active" id="studentLoginForm">
+                <h2>Student Login</h2>
+                <p class="role-selector">
+                    <span class="role-option selected" data-role="student">Student</span>
+                    <span class="role-option" data-role="admin">Admin</span>
+                </p>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="student@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+            </div>
+            
+            <!-- Signup Form -->
+            <div class="login-form" id="signupForm">
+                <h2>Create Account</h2>
+                <p class="role-selector">
+                    <span class="role-option selected" data-role="student">Student</span>
+                    <span class="role-option" data-role="admin">Admin</span>
+                </p>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regName">Full Name</label>
+                        <input type="text" id="regName" class="form-control" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email Address</label>
+                        <input type="email" id="regEmail" class="form-control" placeholder="student@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" class="form-control" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regConfirmPassword">Confirm Password</label>
+                        <input type="password" id="regConfirmPassword" class="form-control" placeholder="Confirm your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Dashboard (Initially Hidden) -->
+    <div class="container dashboard" id="dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 id="userName">John Doe</h3>
+                <p id="userRole">Student</p>
+            </div>
+            <ul class="menu">
+                <li><a href="#" class="active" data-page="overview"><i class="fas fa-home"></i> Overview</a></li>
+                <li><a href="#" data-page="results"><i class="fas fa-chart-bar"></i> Results</a></li>
+                <li><a href="#" data-page="ai-analysis"><i class="fas fa-robot"></i> AI Analysis</a></li>
+                <li id="adminMenu" style="display: none;"><a href="#" data-page="enter-marks"><i class="fas fa-edit"></i> Enter Marks</a></li>
+                <li id="adminMenu2" style="display: none;"><a href="#" data-page="manage-students"><i class="fas fa-users"></i> Manage Students</a></li>
+                <li><a href="#" data-page="profile"><i class="fas fa-user-cog"></i> Profile</a></li>
+                <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Overview Page -->
+            <div class="page active" id="overview">
+                <div class="page-header">
+                    <h2>Dashboard Overview</h2>
+                    <p id="currentDate"></p>
+                </div>
+                <div class="card-container">
+                    <div class="card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Average Score</h3>
+                        <p id="avgScore">85.4%</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-book"></i>
+                        <h3>Subjects</h3>
+                        <p id="subjectCount">8 Subjects</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-trophy"></i>
+                        <h3>Rank</h3>
+                        <p id="rankPosition">12/150</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3>Attendance</h3>
+                        <p id="attendanceRate">94.7%</p>
+                    </div>
+                </div>
+                
+                <div class="ai-analysis">
+                    <div class="ai-header">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>AI Insights</h3>
+                    </div>
+                    <div class="insight-item">
+                        <h4>Performance Trend</h4>
+                        <p>Your Mathematics scores have improved by 15% compared to last term. Keep up the good work!</p>
+                    </div>
+                    <div class="insight-item">
+                        <h4>Study Recommendation</h4>
+                        <p>Based on your performance, you should focus more on Physics. Try dedicating 2 extra hours per week.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Results Page -->
+            <div class="page" id="results">
+                <div class="page-header">
+                    <h2>Academic Results</h2>
+                    <div>
+                        <select id="termSelect" class="form-control" style="width: auto; display: inline-block;">
+                            <option>Term 1 2024</option>
+                            <option>Term 2 2024</option>
+                            <option>Term 3 2024</option>
+                        </select>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Score</th>
+                            <th>Grade</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTable">
+                        <!-- Results will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- AI Analysis Page -->
+            <div class="page" id="ai-analysis">
+                <div class="page-header">
+                    <h2>AI Performance Analysis</h2>
+                    <p>Powered by machine learning algorithms</p>
+                </div>
+                
+                <div class="ai-analysis">
+                    <div class="ai-header">
+                        <i class="fas fa-brain"></i>
+                        <h3>Personalized Insights</h3>
+                    </div>
+                    <div class="insight-item">
+                        <h4><i class="fas fa-chart-pie"></i> Performance Breakdown</h4>
+                        <p>Your strongest subject is Mathematics (92%), while you need improvement in Chemistry (78%).</p>
+                        <div class="chart-container" id="subjectChart">
+                            <!-- Chart will be rendered here -->
+                            <div style="display: flex; height: 200px; align-items: flex-end; justify-content: space-around; margin-top: 20px;">
+                                <div style="text-align: center;">
+                                    <div style="height: 160px; width: 40px; background: linear-gradient(to top, #4cc9f0 92%, #e9ecef 8%); margin: 0 auto;"></div>
+                                    <div>Math (92%)</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="height: 140px; width: 40px; background: linear-gradient(to top, #4361ee 87%, #e9ecef 13%); margin: 0 auto;"></div>
+                                    <div>Physics (87%)</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="height: 120px; width: 40px; background: linear-gradient(to top, #7209b7 78%, #e9ecef 22%); margin: 0 auto;"></div>
+                                    <div>Chemistry (78%)</div>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div style="height: 150px; width: 40px; background: linear-gradient(to top, #3a56d4 89%, #e9ecef 11%); margin: 0 auto;"></div>
+                                    <div>Biology (89%)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="insight-item">
+                        <h4><i class="fas fa-bullseye"></i> Predicted Performance</h4>
+                        <p>Based on your current trajectory, you're projected to score 88% in the final exams.</p>
+                    </div>
+                    
+                    <div class="insight-item">
+                        <h4><i class="fas fa-clock"></i> Study Time Optimization</h4>
+                        <p>Our AI suggests allocating study time as follows: Mathematics (15%), Physics (20%), Chemistry (35%), Biology (20%), English (10%).</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Enter Marks Page (Admin Only) -->
+            <div class="page" id="enter-marks">
+                <div class="page-header">
+                    <h2>Enter Student Marks</h2>
+                    <p>Administrator Panel</p>
+                </div>
+                
+                <div class="form-container">
+                    <div class="form-group">
+                        <label for="studentSelect">Select Student</label>
+                        <select id="studentSelect" class="form-control">
+                            <option>John Doe (S001)</option>
+                            <option>Jane Smith (S002)</option>
+                            <option>Robert Johnson (S003)</option>
+                            <option>Emily Davis (S004)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subjectSelect">Subject</label>
+                        <select id="subjectSelect" class="form-control">
+                            <option>Mathematics</option>
+                            <option>Physics</option>
+                            <option>Chemistry</option>
+                            <option>Biology</option>
+                            <option>English</option>
+                            <option>History</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="marksInput">Marks (Out of 100)</label>
+                        <input type="number" id="marksInput" class="form-control" min="0" max="100" placeholder="Enter marks">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="termInput">Term</label>
+                        <select id="termInput" class="form-control">
+                            <option>Term 1 2024</option>
+                            <option>Term 2 2024</option>
+                            <option>Term 3 2024</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-block" id="saveMarksBtn">Save Marks</button>
+                    
+                    <h3 style="margin-top: 40px;">Recently Entered Marks</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Subject</th>
+                                <th>Marks</th>
+                                <th>Term</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentMarksTable">
+                            <tr>
+                                <td>Jane Smith</td>
+                                <td>Mathematics</td>
+                                <td>92</td>
+                                <td>Term 1 2024</td>
+                                <td>2024-05-15</td>
+                            </tr>
+                            <tr>
+                                <td>Robert Johnson</td>
+                                <td>Physics</td>
+                                <td>85</td>
+                                <td>Term 1 2024</td>
+                                <td>2024-05-14</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Manage Students Page (Admin Only) -->
+            <div class="page" id="manage-students">
+                <div class="page-header">
+                    <h2>Manage Students</h2>
+                    <button class="btn btn-primary" id="addStudentBtn">Add New Student</button>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Class</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTable">
+                        <tr>
+                            <td>S001</td>
+                            <td>John Doe</td>
+                            <td>john.doe@example.com</td>
+                            <td>Grade 12A</td>
+                            <td>
+                                <button class="btn btn-edit">Edit</button>
+                                <button class="btn btn-delete">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>S002</td>
+                            <td>Jane Smith</td>
+                            <td>jane.smith@example.com</td>
+                            <td>Grade 12A</td>
+                            <td>
+                                <button class="btn btn-edit">Edit</button>
+                                <button class="btn btn-delete">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Profile Page -->
+            <div class="page" id="profile">
+                <div class="page-header">
+                    <h2>My Profile</h2>
+                </div>
+                
+                <div class="form-container">
+                    <div class="form-group">
+                        <label for="profileName">Full Name</label>
+                        <input type="text" id="profileName" class="form-control" value="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profileEmail">Email Address</label>
+                        <input type="email" id="profileEmail" class="form-control" value="john.doe@example.com" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profileClass">Class</label>
+                        <input type="text" id="profileClass" class="form-control" value="Grade 12A">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="profilePhone">Phone Number</label>
+                        <input type="tel" id="profilePhone" class="form-control" value="+1 (555) 123-4567">
+                    </div>
+                    
+                    <button class="btn btn-primary" id="updateProfileBtn">Update Profile</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+<div class="chatbot-widget" id="chatbotWidget">
+    <div class="chatbot-header">
+        <h3><i class="fas fa-robot"></i> EduResults Assistant</h3>
+        <button class="chatbot-close" id="chatbotClose"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="chatbot-messages" id="chatbotMessages">
+        <div class="message bot">
+            <div class="message-content">
+                <p>Hello! I'm your EduResults AI assistant. How can I help you today?</p>
+            </div>
+            <div class="message-time">Just now</div>
+        </div>
+        <div class="message bot">
+            <div class="message-content">
+                <p>You can ask me about:</p>
+                <ul class="quick-questions">
+                    <li data-question="How do I check my results?">How do I check my results?</li>
+                    <li data-question="What is my average score?">What is my average score?</li>
+                    <li data-question="How can I improve my grades?">How can I improve my grades?</li>
+                    <li data-question="What are the grading criteria?">What are the grading criteria?</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="chatbot-input">
+        <input type="text" id="chatbotInput" placeholder="Type your question here...">
+        <button id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+        <button id="chatbotMic" class="mic-btn"><i class="fas fa-microphone"></i></button>
+    </div>
+</div>
+
+<!-- Chatbot Toggle Button -->
+<button class="chatbot-toggle" id="chatbotToggle">
+    <i class="fas fa-comments"></i>
+    <span class="notification-badge" id="chatbotNotification">3</span>
+</button>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>EduResults AI Platform &copy; 2024. Integrating technology in education reporting.</p>
+            <p>This platform uses AI to analyze student performance and provide actionable insights.</p>
+        </div>
+    </footer>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+/* =============== VALENTINE'S HAPPY DAY · CSS =============== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at 20% 30%, #ffdde1, #fbb1c2);
+  font-family: 'Segoe UI', 'Quicksand', 'Pacifico', 'Brush Script MT', cursive, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  margin: 0;
+  transition: background 0.5s ease;
+}
+
+/* LAMP OFF MODE — cozy dark */
+body.lamp-off {
+  background: radial-gradient(circle at 20% 30%, #1a1215, #2d1e22);
+}
+
+body.lamp-off .card {
+  background: rgba(40, 25, 30, 0.85);
+  border-color: #ff99aa60;
+  box-shadow: 0 0 35px #ff6f7e;
+}
+
+body.lamp-off .line-valentines,
+body.lamp-off .line-happy,
+body.lamp-off .line-day {
+  text-shadow: 0 0 15px #ffb3c6, 0 0 30px #ff809a;
+}
+
+/* ---------- MAIN CARD · DREAMY & FESTIVE ---------- */
+.card {
+  max-width: 800px;
+  width: 100%;
+  background: rgba(255, 235, 235, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 80px 80px 60px 60px;
+  border: 4px solid rgba(255, 230, 240, 0.9);
+  box-shadow: 0 0 40px #ffa5b9, 0 0 80px #ff7a9e, 0 30px 50px rgba(200, 30, 80, 0.5);
+  padding: 2.5rem 2.2rem;
+  text-align: center;
+  transition: all 0.4s;
+  animation: cardBreath 2.2s infinite alternate;
+}
+
+@keyframes cardBreath {
+  from { box-shadow: 0 0 40px #ff9eb5, 0 0 70px #ff6b8b, 0 30px 50px #c04a5a; }
+  to { box-shadow: 0 0 70px #ffb6d1, 0 0 120px #ff92aa, 0 35px 60px #e63956; }
+}
+
+/* ---------- LAMP CONTROL ---------- */
+.lamp-control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 15px;
+  background: rgba(255, 245, 240, 0.5);
+  padding: 6px 20px;
+  border-radius: 60px;
+  width: fit-content;
+  margin-left: auto;
+  border: 2px solid #ffc0cb;
+}
+
+.lamp-btn {
+  background: #ffeaa5;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #5e2e3a;
+  cursor: pointer;
+  box-shadow: 0 0 25px #fd9;
+  border: 2px solid white;
+  transition: 0.2s;
+}
+
+.lamp-btn:active { transform: scale(0.9); }
+.lamp-bulb { font-size: 1.8rem; filter: drop-shadow(0 0 8px gold); }
+.lamp-status {
+  font-weight: 600; color: #992244; background: #ffeef0;
+  padding: 5px 15px; border-radius: 40px;
+}
+
+/* ====== MAIN TYPOGRAPHY — exactly "Valentine's / HAPPY / DAY" ===== */
+.title-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0 20px;
+  line-height: 1.1;
+}
+
+.line-valentines {
+  font-size: 3.8rem;
+  font-weight: 900;
+  font-family: 'Pacifico', 'Brush Script MT', cursive;
+  color: #b32e4a;
+  text-shadow: 0 0 20px #ff5e7e, 0 0 40px #ff99b4, 0 0 70px #ffccdd;
+  letter-spacing: 6px;
+  animation: gentleGlow 2s infinite alternate;
+  transform: scale(1);
+  margin-bottom: 0px;
+}
+
+.line-happy {
+  font-size: 5.2rem;
+  font-weight: 1000;
+  font-family: 'Segoe UI', 'Quicksand', 'Arial Black', sans-serif;
+  color: #d4245c;
+  text-shadow: 0 0 25px #ff4d6d, 0 0 55px #ff8aa1, 0 0 90px #ffb3c6;
+  letter-spacing: 12px;
+  animation: happyPulse 1.8s infinite alternate;
+  margin-top: -10px;
+  line-height: 1.2;
+}
+
+.line-day {
+  font-size: 5.2rem;
+  font-weight: 1000;
+  font-family: 'Segoe UI', 'Quicksand', 'Arial Black', sans-serif;
+  color: #a12b4a;
+  text-shadow: 0 0 25px #ff6b8b, 0 0 55px #ff99aa, 0 0 90px #ffccdd;
+  letter-spacing: 18px;
+  animation: dayGlow 2.2s infinite alternate;
+  margin-top: -10px;
+}
+
+@keyframes gentleGlow {
+  from { text-shadow: 0 0 20px #ff5e7e, 0 0 45px #ff99b4, 0 0 70px #ffccdd; }
+  to { text-shadow: 0 0 40px #ff3366, 0 0 80px #ff6688, 0 0 120px #ff99bb; }
+}
+@keyframes happyPulse {
+  from { transform: scale(1); text-shadow: 0 0 25px #ff4d6d, 0 0 55px #ff8aa1; }
+  to { transform: scale(1.04); text-shadow: 0 0 50px #ff1a4f, 0 0 90px #ff6680; }
+}
+@keyframes dayGlow {
+  from { filter: drop-shadow(0 0 15px #ff99aa); }
+  to { filter: drop-shadow(0 0 45px #ff3b5c); }
+}
+
+/* ---------- MESSAGE BOX (soft) ---------- */
+.message-box {
+  background: rgba(255, 245, 245, 0.8);
+  border-radius: 50px;
+  padding: 1.4rem 1.8rem;
+  margin: 30px 0 20px;
+  border: 3px solid #ffe2ec;
+  box-shadow: inset 0 0 0 3px white, inset 0 0 0 7px #ffd5df, 0 0 50px #ff99aa;
+  color: #4f2d3f;
+  font-size: 1.5rem;
+  font-weight: 500;
+  backdrop-filter: blur(4px);
+}
+
+.shimmer {
+  background: linear-gradient(120deg, #fff1f5, #ffe9ef, #fff6f9);
+  background-size: 200% 200%;
+  animation: shimmerMove 5s infinite;
+}
+@keyframes shimmerMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+/* ---------- FLOATING HEARTS · GLITTER ---------- */
+.floating-hearts {
+  font-size: 2.3rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+  margin: 15px 0;
+  animation: floatAround 2.8s infinite alternate, sparklePop 1.8s infinite;
+}
+@keyframes floatAround {
+  0% { transform: translateY(0px) rotate(-1deg); }
+  100% { transform: translateY(-22px) rotate(3deg); }
+}
+@keyframes sparklePop {
+  0% { filter: drop-shadow(0 0 5px #ffb3b3); }
+  50% { filter: drop-shadow(0 0 35px #ff69b4) drop-shadow(0 0 60px #ffd700); }
+  100% { filter: drop-shadow(0 0 5px #ffa5a5); }
+}
+
+/* ---------- BUTTONS — flashy ---------- */
+.button-panel {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 30px; margin: 35px 0 20px; position: relative;
+}
+.btn {
+  border: none; background: radial-gradient(circle at 20% 30%, #ffe9b0, #ffd6b0);
+  padding: 18px 48px; font-size: 1.9rem; font-weight: 700; border-radius: 100px;
+  cursor: pointer; box-shadow: 0 18px 0 #b34b5e, 0 0 50px #ffa5b9, 0 10px 40px #ff5f7a;
+  transition: 0.06s linear; display: inline-flex; align-items: center; gap: 15px;
+  color: #4a1e2c; border: 4px solid #fff; letter-spacing: 4px;
+}
+.flashy-btn { animation: btnGlow 1.2s infinite alternate; }
+@keyframes btnGlow {
+  from { box-shadow: 0 18px 0 #b34b5e, 0 0 40px #ff85a2, 0 0 70px #ff4d6d; }
+  to { box-shadow: 0 18px 0 #b34b5e, 0 0 80px #ffb3c6, 0 0 130px #ff6b8b; }
+}
+.btn-yes { background: radial-gradient(circle at 30% 30%, #ffddbb, #ffa5aa); }
+.btn-no { background: radial-gradient(circle at 70% 20%, #f8e0e6, #f5b0bb); }
+.btn:active { transform: translateY(14px); box-shadow: 0 8px 0 #8f4050, 0 0 70px #ffa5b9; }
+
+/* ---------- RESPONSE AREA (hidden) ---------- */
+.response-area {
+  background: rgba(255, 225, 235, 0.95); border-radius: 60px; padding: 22px 28px;
+  margin-top: 30px; border: 6px dotted #ff6f8f; font-size: 2rem; font-weight: 700;
+  color: #aa1e44; display: flex; align-items: center; justify-content: center;
+  gap: 18px; backdrop-filter: blur(8px); box-shadow: 0 0 80px #ffb6c1;
+}
+.glitter-box { background: linear-gradient(45deg, #ffe9f0, #ffdbe4, #ffeef2); background-size: 300% 300%; animation: glitterBg 3s infinite; }
+@keyframes glitterBg { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+.hidden-message { display: none !important; }
+.show-message { display: flex; }
+
+.small-note { color: #a1455a; margin-top: 26px; font-size: 1.2rem; font-style: italic; text-shadow: 0 0 15px white; }
+.sparkle-text { animation: sparkle 1.8s infinite; }
+@keyframes sparkle {
+  0% { opacity: 0.9; text-shadow: 0 0 8px gold; }
+  50% { opacity: 1; text-shadow: 0 0 30px #ffa5b9, 0 0 50px white; }
+  100% { opacity: 0.9; text-shadow: 0 0 8px #ffb3b3; }
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 550px) {
+  .card { padding: 1.8rem 1rem; }
+  .line-valentines { font-size: 2.5rem; }
+  .line-happy, .line-day { font-size: 3.2rem; letter-spacing: 8px; }
+  .btn { padding: 14px 30px; font-size: 1.5rem; }
+}

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduResults AI - School Results Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>School<span>Results</span>AI</h1>
+            </div>
+            <div class="auth-buttons" id="authButtons">
+                <button class="login-btn" id="showLogin">Login</button>
+                <button class="signup-btn" id="showSignup">Register</button>
+            </div>
+            <div class="user-menu" id="userMenu" style="display: none;">
+                <div class="user-greeting">
+                    <span id="greetingName">User</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <button class="logout-btn" id="headerLogout">Logout</button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Login/Register Container -->
+    <div class="container login-container" id="loginContainer">
+        <div class="login-box">
+            <div class="login-tabs">
+                <div class="login-tab active" id="loginTab">Login</div>
+                <div class="login-tab" id="signupTab">Register</div>
+            </div>
+            
+            <!-- Login Form -->
+            <div class="login-form active" id="loginFormContainer">
+                <h2>Login to School Results</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="teacher@school.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <div class="form-group">
+                        <div class="alert alert-error" id="loginError" style="display: none;"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+            </div>
+            
+            <!-- Register Form -->
+            <div class="login-form" id="registerFormContainer">
+                <h2>Register New Account</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="regName">Full Name</label>
+                        <input type="text" id="regName" class="form-control" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email Address</label>
+                        <input type="email" id="regEmail" class="form-control" placeholder="teacher@school.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regRole">I am a:</label>
+                        <select id="regRole" class="form-control" required>
+                            <option value="">Select Role</option>
+                            <option value="teacher">Teacher</option>
+                            <option value="student">Student</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Teacher Fields -->
+                    <div id="teacherFields" class="role-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="regTeacherId">Teacher ID</label>
+                            <input type="text" id="regTeacherId" class="form-control" placeholder="T001">
+                        </div>
+                        <div class="form-group">
+                            <label for="regDepartment">Department</label>
+                            <select id="regDepartment" class="form-control">
+                                <option value="">Select Department</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Sciences">Sciences</option>
+                                <option value="Languages">Languages</option>
+                                <option value="Humanities">Humanities</option>
+                                <option value="Technical">Technical</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="regSubjects">Subjects (comma separated)</label>
+                            <input type="text" id="regSubjects" class="form-control" placeholder="Math, Physics">
+                        </div>
+                    </div>
+                    
+                    <!-- Student Fields -->
+<div id="studentFields" class="role-fields" style="display: none;">
+    <div class="form-group">
+        <label for="regStudentId">Student ID (e.g., S001)</label>
+        <input type="text" id="regStudentId" class="form-control" placeholder="S001" required>
+    </div>
+    <div class="form-group">
+        <label for="regClass">Class</label>
+        <select id="regClass" class="form-control" required>
+            <option value="">Select Class</option>
+            <option value="Form 1">Form 1</option>
+            <option value="Form 2">Form 2</option>
+            <option value="Form 3">Form 3</option>
+            <option value="Form 4">Form 4</option>
+            <option value="Form 5">Form 5</option>
+            <option value="Form 6">Form 6</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="regStream">Stream</label>
+        <select id="regStream" class="form-control" required>
+            <option value="">Select Stream</option>
+            <option value="Science">Science</option>
+            <option value="Arts">Arts</option>
+            <option value="Commerce">Commerce</option>
+            <option value="General">General</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="regSubjects">Select Subjects You Study</label>
+        <div id="subjectsCheckboxes" class="subjects-container">
+            <!-- Subjects will be loaded by JavaScript -->
+        </div>
+        <small>Select all subjects you take in your class</small>
+    </div>
+</div>
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Overview Page -->
+            <div class="page active" id="overview">
+                <div class="page-header">
+                    <h2>Dashboard Overview</h2>
+                    <p id="currentDate"></p>
+                </div>
+                <div id="overviewContent">
+                    <!-- Content will be loaded based on role -->
+                </div>
+            </div>
+            
+            <!-- My Results Page (Student) -->
+            <div class="page" id="my-results">
+                <div class="page-header">
+                    <h2>My Academic Results</h2>
+                    <select id="resultsTerm" class="form-control" style="width: auto;">
+                        <option value="term1">Term 1</option>
+                        <option value="term2">Term 2</option>
+                        <option value="term3">Term 3</option>
+                    </select>
+                </div>
+                <div id="resultsContent">
+                    <!-- Results will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- My Students Page (Teacher) -->
+            <div class="page" id="my-students">
+                <div class="page-header">
+                    <h2>My Students</h2>
+                    <button class="btn btn-primary" id="addMarksBtn"><i class="fas fa-plus"></i> Add Marks</button>
+                </div>
+                <div id="studentsContent">
+                    <!-- Students list will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Enter Marks Page (Teacher) -->
+            <div class="page" id="enter-marks">
+                <div class="page-header">
+                    <h2>Enter Student Marks</h2>
+                </div>
+                <div class="form-container">
+                    <form id="marksForm">
+                        <div class="form-group">
+                            <label for="marksStudent">Select Student</label>
+                            <select id="marksStudent" class="form-control" required>
+                                <option value="">Select Student</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="marksSubject">Subject</label>
+                            <select id="marksSubject" class="form-control" required>
+                                <option value="">Select Subject</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="marksScore">Score (0-100)</label>
+                                <input type="number" id="marksScore" class="form-control" min="0" max="100" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="marksType">Assessment Type</label>
+                                <select id="marksType" class="form-control">
+                                    <option value="test">Test</option>
+                                    <option value="exam">Exam</option>
+                                    <option value="assignment">Assignment</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="marksTerm">Term</label>
+                            <select id="marksTerm" class="form-control">
+                                <option value="term1">Term 1</option>
+                                <option value="term2">Term 2</option>
+                                <option value="term3">Term 3</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="marksRemarks">Remarks</label>
+                            <textarea id="marksRemarks" class="form-control" rows="2" placeholder="Any remarks..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Save Marks</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- All Students Page (Admin) -->
+            <div class="page" id="all-students">
+                <div class="page-header">
+                    <h2>All Students</h2>
+                    <button class="btn btn-primary" id="addStudentBtn"><i class="fas fa-user-plus"></i> Add Student</button>
+                </div>
+                <div id="allStudentsContent">
+                    <!-- All students list -->
+                </div>
+            </div>
+            
+            <!-- All Teachers Page (Admin) -->
+            <div class="page" id="all-teachers">
+                <div class="page-header">
+                    <h2>All Teachers</h2>
+                    <button class="btn btn-primary" id="addTeacherBtn"><i class="fas fa-user-plus"></i> Add Teacher</button>
+                </div>
+                <div id="allTeachersContent">
+                    <!-- All teachers list -->
+                </div>
+            </div>
+            
+            <!-- Reports Page -->
+            <div class="page" id="reports">
+                <div class="page-header">
+                    <h2>Reports</h2>
+                </div>
+                <div id="reportsContent">
+                    <!-- Reports will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- Profile Page -->
+            <div class="page" id="profile">
+                <div class="page-header">
+                    <h2>My Profile</h2>
+                </div>
+                <div class="form-container">
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label for="profileName">Full Name</label>
+                            <input type="text" id="profileName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileEmail">Email Address</label>
+                            <input type="email" id="profileEmail" class="form-control" readonly>
+                        </div>
+                        <div id="profileRoleFields">
+                            <!-- Role-specific fields will be loaded here -->
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+</body>
+</html>
