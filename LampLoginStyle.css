@@ -1,0 +1,536 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    transition: background 1s ease;
+}
+
+body.light-on {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.lamp-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    padding: 40px;
+}
+
+/* Lamp Styling */
+.lamp {
+    position: relative;
+    width: 120px;
+    height: 400px;
+    z-index: 2;
+    cursor: pointer;
+}
+
+.lamp-base {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 30px;
+    background: linear-gradient(to right, #4a4a4a, #2a2a2a);
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.5);
+    transition: all 0.5s ease;
+}
+
+.lamp.lamp-on .lamp-base {
+    background: linear-gradient(to right, #ff9a00, #ff5e00);
+    box-shadow: 0 -5px 15px rgba(255, 94, 0, 0.4);
+}
+
+.lamp-neck {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 120px;
+    background: linear-gradient(to bottom, #4a4a4a, #2a2a2a);
+    border-radius: 5px;
+    transition: all 0.5s ease;
+}
+
+.lamp.lamp-on .lamp-neck {
+    background: linear-gradient(to bottom, #ff9a00, #ff5e00);
+}
+
+.lamp-shade {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 100px;
+    background: linear-gradient(to bottom, rgba(74, 74, 74, 0.9), rgba(42, 42, 42, 0.7));
+    border-radius: 50% 50% 0 0;
+    clip-path: polygon(0% 0%, 100% 0%, 80% 100%, 20% 100%);
+    transition: all 0.5s ease;
+}
+
+.lamp.lamp-on .lamp-shade {
+    background: linear-gradient(to bottom, rgba(255, 154, 0, 0.9), rgba(255, 94, 0, 0.7));
+    box-shadow: 0 0 40px rgba(255, 154, 0, 0.6);
+}
+
+.bulb {
+    position: absolute;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 40px;
+    background: radial-gradient(circle at 30% 30%, #666 0%, #444 70%, #222 100%);
+    border-radius: 50%;
+    z-index: 1;
+    transition: all 0.5s ease;
+}
+
+.lamp.lamp-on .bulb {
+    background: radial-gradient(circle at 30% 30%, #fff 0%, #ffdd00 70%, #ff5e00 100%);
+    animation: glow 2s infinite alternate;
+}
+
+.bulb::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 10px;
+    background: #444;
+    border-radius: 3px;
+    transition: all 0.5s ease;
+}
+
+.lamp.lamp-on .bulb::before {
+    background: #ff5e00;
+}
+
+.filament {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 4px;
+    height: 20px;
+    background: #666;
+    border-radius: 2px;
+    transition: all 0.5s ease;
+}
+
+.lamp.lamp-on .filament {
+    background: #fff;
+}
+
+.glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(100, 100, 100, 0.1) 0%, rgba(42, 42, 42, 0) 70%);
+    border-radius: 50%;
+    z-index: -1;
+    transition: all 0.5s ease;
+}
+
+.lamp.lamp-on .glow {
+    background: radial-gradient(circle, rgba(255, 221, 0, 0.4) 0%, rgba(255, 94, 0, 0) 70%);
+}
+
+.light-beam {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 300px;
+    background: linear-gradient(to bottom, rgba(100, 100, 100, 0.05), rgba(42, 42, 42, 0));
+    clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+    filter: blur(10px);
+    z-index: -2;
+    transition: all 0.5s ease;
+    opacity: 0;
+}
+
+.lamp.lamp-on .light-beam {
+    background: linear-gradient(to bottom, rgba(255, 221, 0, 0.2), rgba(255, 94, 0, 0));
+    opacity: 1;
+}
+
+/* Switch Cord */
+.switch-cord {
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cord {
+    width: 2px;
+    height: 80px;
+    background: linear-gradient(to bottom, #666, #444);
+    transition: all 0.5s ease;
+}
+
+.lamp.lamp-on .cord {
+    background: linear-gradient(to bottom, #ff9a00, #ff5e00);
+}
+
+.switch-toggle {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    background: #333;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 5px;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.lamp.lamp-on .switch-toggle {
+    background: #222;
+    box-shadow: 0 5px 15px rgba(255, 94, 0, 0.3);
+}
+
+.switch-button {
+    width: 20px;
+    height: 20px;
+    background: #555;
+    border-radius: 50%;
+    transition: all 0.5s ease;
+}
+
+.lamp.lamp-on .switch-button {
+    background: #ff9a00;
+    box-shadow: 0 0 10px rgba(255, 154, 0, 0.8);
+}
+
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 20px rgba(255, 221, 0, 0.5);
+    }
+    100% {
+        box-shadow: 0 0 40px rgba(255, 221, 0, 0.8), 0 0 60px rgba(255, 154, 0, 0.4);
+    }
+}
+
+/* Login Form */
+.login-form {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    width: 400px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 60px rgba(255, 154, 0, 0.1);
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    transform: scale(0.8);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.login-form.visible {
+    transform: scale(1);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+}
+
+.form-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.form-header i {
+    font-size: 40px;
+    color: #ff9a00;
+    margin-bottom: 15px;
+}
+
+.form-header h2 {
+    color: #ff9a00;
+    font-size: 32px;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.form-header p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-group i:first-child {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #ff9a00;
+    font-size: 18px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 15px 15px 50px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #ff9a00;
+    box-shadow: 0 0 0 2px rgba(255, 154, 0, 0.2);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    font-size: 18px;
+    transition: color 0.3s ease;
+}
+
+.toggle-password:hover {
+    color: #ff9a00;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.remember input {
+    display: none;
+}
+
+.checkmark {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    margin-right: 8px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.remember input:checked + .checkmark {
+    background: #ff9a00;
+    border-color: #ff9a00;
+}
+
+.remember input:checked + .checkmark::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 12px;
+}
+
+.forgot {
+    color: #ff9a00;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.forgot:hover {
+    text-decoration: underline;
+    color: #ffdd00;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(to right, #ff9a00, #ff5e00);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    margin-bottom: 25px;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 94, 0, 0.3);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.divider span {
+    padding: 0 15px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+    background: transparent;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.social-login {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.social-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    border-color: #ff9a00;
+    color: #ff9a00;
+    box-shadow: 0 5px 15px rgba(255, 154, 0, 0.2);
+}
+
+.signup-link {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+}
+
+.signup-link a {
+    color: #ff9a00;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+/* Instruction */
+.instruction {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.instruction i {
+    margin-right: 8px;
+    color: #ff9a00;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .lamp-container {
+        flex-direction: column;
+        gap: 50px;
+    }
+    
+    .lamp {
+        height: 300px;
+    }
+    
+    .light-beam {
+        display: none;
+    }
+    
+    .instruction {
+        bottom: 10px;
+        font-size: 12px;
+        padding: 8px 15px;
+    }
+}
+
+@media (max-width: 500px) {
+    .login-form {
+        width: 90%;
+        padding: 30px 20px;
+    }
+    
+    .lamp {
+        transform: scale(0.8);
+    }
+}

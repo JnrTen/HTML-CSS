@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamp Login</title>
+    <link rel="stylesheet" href="LampLoginStyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="lamp-container">
+        <div class="lamp" id="lamp">
+            <div class="lamp-base"></div>
+            <div class="lamp-neck"></div>
+            <div class="lamp-shade">
+                <div class="light-beam"></div>
+            </div>
+            <div class="bulb">
+                <div class="filament"></div>
+                <div class="glow"></div>
+            </div>
+            <div class="switch-cord">
+                <div class="cord"></div>
+                <div class="switch-toggle" id="lamp-switch">
+                    <div class="switch-button"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="login-form" id="login-form">
+            <div class="form-header">
+                <i class="fas fa-lightbulb"></i>
+                <h2>LAMP LOGIN</h2>
+                <p>Turn on the lamp to see the form</p>
+            </div>
+            
+            <form action="#">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" placeholder="Username" required>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Password" required>
+                    <i class="fas fa-eye toggle-password"></i>
+                </div>
+                
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    LOGIN
+                </button>
+                
+                <div class="divider">
+                    <span>or continue with</span>
+                </div>
+                
+                <div class="social-login">
+                    <button type="button" class="social-btn google">
+                        <i class="fab fa-google"></i>
+                    </button>
+                    <button type="button" class="social-btn github">
+                        <i class="fab fa-github"></i>
+                    </button>
+                    <button type="button" class="social-btn twitter">
+                        <i class="fab fa-twitter"></i>
+                    </button>
+                </div>
+                
+                <p class="signup-link">
+                    Don't have an account? <a href="#">Sign up here</a>
+                </p>
+            </form>
+        </div>
+        
+        <div class="instruction">
+            <p><i class="fas fa-mouse-pointer"></i> Click the lamp switch to toggle the form</p>
+        </div>
+    </div>
+    
+    <script src="LampLogin.js"></script>
+</body>
+</html>
