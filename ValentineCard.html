@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine's · HAPPY DAY</title>
+  <!-- external CSS -->
+  <link rel="stylesheet" href="Valentine.css">
+</head>
+<body>
+  <!-- =============== VALENTINE'S HAPPY DAY · HTML =============== -->
+  <div class="card" id="valentineCard">
+    
+    <!-- LAMP CONTROL — keeps the flashy spirit -->
+    <div class="lamp-control">
+      <button id="lampButton" class="lamp-btn">
+        <span class="lamp-bulb">💡</span>
+        <span class="lamp-text">mood</span>
+      </button>
+      <span class="lamp-status" id="lampStatus">sparkle ON</span>
+    </div>
+
+    <!-- ========== MAIN INSPIRATION: "Valentine's HAPPY DAY" ========== -->
+    <div class="valentine-header">
+      <span class="heart-icon">💗</span>
+      <span class="heart-icon" style="font-size: 2.8rem;">💌</span>
+      <span class="heart-icon">💗</span>
+    </div>
+
+    <!-- TYPOGRAPHY EXACTLY like image: Valentine's / HAPPY / DAY -->
+    <div class="title-block">
+      <div class="line-valentines">Valentine's</div>
+      <div class="line-happy">HAPPY</div>
+      <div class="line-day">DAY</div>
+    </div>
+
+    <!-- romantic message box with shimmer (soft support) -->
+    <div class="message-box shimmer">
+      <span>🌹</span> for the sweetest <span>🌹</span><br>
+      <span style="font-size: 1.2rem;">you make my heart flutter</span>
+    </div>
+
+    <!-- FLOATING HEARTS & SPARKLES — full animation -->
+    <div class="floating-hearts sparkle-burst" id="heartShower">
+      <span>❤️‍🔥</span> <span>💖</span> <span>💗</span> <span>💓</span> 
+      <span>💞</span> <span>💕</span> <span>✨</span> <span>🌟</span> <span>💫</span>
+    </div>
+
+    <!-- YES / NO buttons — playful -->
+    <div class="button-panel">
+      <button class="btn btn-yes flashy-btn" id="yesBtn">💘 YES</button>
+      <button class="btn btn-no flashy-btn" id="noBtn">💔 no</button>
+    </div>
+
+    <!-- response container (hidden until YES) -->
+    <div id="responseContainer" class="response-area hidden-message glitter-box">
+      🥰 Yay! You're my Valentine! 🥰
+    </div>
+
+    <div class="small-note sparkle-text">
+      💞 click 'YES' — I'll wait 💞
+    </div>
+  </div>
+
+  <!-- external JavaScript -->
+  <script src="Valentine.js"></script>
+</body>
+</html>
