@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JnrTen Tech Shop | Premium Tech Products</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+   
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="logo.png" alt="JnrTen Tech Logo" onerror="this.style.display='none'"> JnrTen Tech
+        <div class="menu-btn" aria-label="Toggle menu"><i class="fas fa-bars"></i></div>
+        <nav class="nav-menu" id="navMenu">
+          <a href="#shop" class="nav-link active">Shop</a>
+          <a href="#laptops" class="nav-link">Laptops</a>
+          <a href="#phones" class="nav-link">Phones</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+        <div class="header-icons">
+          <a href="#" class="wishlist-icon" aria-label="Wishlist"><i class="far fa-heart"></i><span class="count-badge">0</span></a>
+          <a href="#" class="cart-icon" aria-label="Cart"><i class="fas fa-shopping-bag"></i><span class="count-badge">0</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="top-strip">
+    <i class="fas fa-truck"></i> Free shipping over $100 • 30- day returns • Secure checkout
+  </div>
+
+  <!-- SHOP section (featured products) -->
+  <section id="shop" class="section shop">
+    <div class="section-title">
+      <h2>Featured Products</h2>
+      <p>Best tech products handpicked for you</p>
+    </div>
+    <div class="flash-sale">
+      <i class="fas fa-bolt"></i> Flash Sale ends in <strong id="saleTimer">22:51:55</strong>
+    </div>
+    <div class="shop-tools">
+      <input id="searchInput" type="text" placeholder="Search featured products...">
+      <select id="categoryFilter">
+        <option value="all">All Categories</option>
+        <option value="laptop">Laptops</option>
+        <option value="audio">Audio</option>
+        <option value="wearable">Wearable</option>
+        <option value="tablet">Tablet</option>
+      </select>
+      <select id="sortPrice">
+        <option value="default">Sort: Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </div>
+
+    <!-- products grid featured (exactly as pdf) -->
+    <div class="products-grid" id="shopGrid">
+      <!-- product 1 -->
+      <article class="product-card" data-category="laptop" data-price="999.99" data-discount="35">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=500&fit=crop" alt="Laptop">
+        <span class="tag">New</span>
+        <h3>Pro Ultrabook Laptop</h3>
+        <p>Intel i7 • 16GB RAM</p>
+        <p class="price">499.99</p>
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-ghost wish-btn" data-wish="Laptop"><i class="far fa-heart"></i></button>
+          <button class="btn btn-secondary" data-cart="Laptop">Add to Cart</button>
+        </div>
+      </article>
+      <!-- product 2 -->
+      <article class="product-card" data-category="audio" data-price="249.99" data-discount="50">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop" alt="Headphones">
+        <span class="tag hot">Hot</span>
+        <h3>Pro Wireless Headphones</h3>
+        <p>Noise Cancel • 20hrs</p>
+        <p class="price">14.99</p>
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-ghost wish-btn" data-wish="Headphones"><i class="far fa-heart"></i></button>
+          <button class="btn btn-secondary" data-cart="Headphones">Add to Cart</button>
+        </div>
+      </article>
+      <!-- product 3 -->
+      <article class="product-card" data-category="wearable" data-price="399.99" data-discount="20">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=500&fit=crop" alt="Smart Watch">
+        <h3>Tech Smart Watch</h3>
+        <p>Fitness • 7 Days</p>
+        <p class="price">39.99</p>
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-ghost wish-btn" data-wish="Watch"><i class="far fa-heart"></i></button>
+          <button class="btn btn-secondary" data-cart="Watch">Add to Cart</button>
+        </div>
+      </article>
+      <!-- product 4 -->
+      <article class="product-card" data-category="tablet" data-price="799.99" data-discount="30">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=500&h=500&fit=crop" alt="Tablet">
+        <h3>Pro Tablet 12.9</h3>
+        <p>Display • 8K Video</p>
+        <p class="price">99.99</p>
+        <div class="stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+        </div>
+        <div class="card-actions">
+          <button class="btn btn-ghost wish-btn" data-wish="Tablet"><i class="far fa-heart"></i></button>
+          <button class="btn btn-secondary" data-cart="Tablet">Add to Cart</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Laptops section -->
+  <section id="laptops" class="section laptops">
+    <div class="section-title"><h2>Laptops</h2><p>Powerful laptops for work and creativity</p></div>
+    <div class="products-grid">
+      <article class="product-card" data-category="laptop" data-price="999.99">
+        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500&h=500&fit=crop" alt="Ultrabook">
+        <span class="tag">New</span><h3>Pro Ultrabook 15</h3><p>Intel i7 • 16GB • 512GB SSD</p><p class="price">499.99</p>
+        <div class="card-actions"><button class="btn btn-ghost wish-btn"><i class="far fa-heart"></i></button><button class="btn btn-secondary">Add to Cart</button></div>
+      </article>
+      <article class="product-card" data-category="laptop" data-price="1499.99">
+        <img src="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=500&h=500&fit=crop" alt="Gaming laptop">
+        <h3>Gaming Beast Laptop</h3><p>RTX 4060 • 32GB • 1TB</p><p class="price">1499.99</p>
+        <div class="card-actions"><button class="btn btn-ghost wish-btn"><i class="far fa-heart"></i></button><button class="btn btn-secondary">Add to Cart</button></div>
+      </article>
+      <article class="product-card" data-category="laptop" data-price="499.99">
+        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500&h=500&fit=crop" alt="Budget Laptop">
+        <h3>Budget Laptop</h3><p>15 • 8GB • 256GB</p><p class="price">399.99</p>
+        <div class="card-actions"><button class="btn btn-ghost wish-btn"><i class="far fa-heart"></i></button><button class="btn btn-secondary">Add to Cart</button></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Phones section -->
+  <section id="phones" class="section phones">
+    <div class="section-title"><h2>Smartphones</h2><p>Latest smartphone technology</p></div>
+    <div class="products-grid">
+      <article class="product-card" data-category="phone" data-price="1199.99">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500&h=500&fit=crop" alt="Pro phone"><span class="tag">New</span>
+        <h3>Pro Smartphone 15</h3><p>6.7 • 256GB • 5G</p><p class="price">199.99</p>
+        <div class="card-actions"><button class="btn btn-ghost wish-btn"><i class="far fa-heart"></i></button><button class="btn btn-secondary">Add to Cart</button></div>
+      </article>
+      <article class="product-card" data-category="phone" data-price="799.99">
+        <img src="https://images.unsplash.com/photo-1592759681837-9ded88f3b7f5?w=500&h=500&fit=crop" alt="Standard phone">
+        <h3>Standard Smartphone</h3><p>6.1 • 128GB • 5G</p><p class="price">99.99</p>
+        <div class="card-actions"><button class="btn btn-ghost wish-btn"><i class="far fa-heart"></i></button><button class="btn btn-secondary">Add to Cart</button></div>
+      </article>
+      <article class="product-card" data-category="phone" data-price="399.99">
+        <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500&h=500&fit=crop" alt="Budget phone">
+        <h3>Budget Smartphone</h3><p>6.0 • 64GB • 4G</p><p class="price">89.99</p>
+        <div class="card-actions"><button class="btn btn-ghost wish-btn"><i class="far fa-heart"></i></button><button class="btn btn-secondary">Add to Cart</button></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- About section -->
+  <section id="about" class="section about">
+    <div class="section-title"><h2>About JnrTen Tech Shop</h2><p>Learn more about us</p></div>
+    <div class="about-wrap">
+      <article class="about-card about-intro">
+        <h3>Who We Are</h3><p>JnrTen Technologies is a technology company focused on developing innovative software
+             solutions, automation tools, andM digital platforms that help businesses and individuals improve efficiency 
+             and productivity</p>
+        <h3>Our Mission</h3>
+        <p>To create reliable, intelligent, and affordable technology solutions that empower businesses and individuals.</p>
+        <div class="about-stats"><div><strong>5K+</strong><span>Happy Customers</span></div><div><strong>24/7</strong><span>Support Ready</span></div><div><strong>30 Days</strong><span>Easy Returns</span></div></div>
+      </article>
+      <div class="about-highlights">
+        <article class="about-card"><i class="fas fa-shield-alt"></i><h4>Genuine Products</h4><p>Only tested and authentic tech items.</p></article>
+        <article class="about-card"><i class="fas fa-shipping-fast"></i><h4>Fast Shipping</h4><p>Free delivery on orders above $100.</p></article>
+        <article class="about-card"><i class="fas fa-headset"></i><h4>Expert Help</h4><p>Quick and friendly support when needed.</p></article>
+        <article class="about-card"><i class="fas fa-graduation-cap"></i><h4>Learn &amp; Grow</h4><p>Products and guidance for your journey.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact section -->
+  <section id="contact" class="section contact">
+    <div class="section-title"><h2>Get In Touch</h2><p>We'd love to hear from you</p></div>
+    <div class="contact-content">
+      <div class="contact-info">
+        <div class="contact-item"><i class="fas fa-envelope"></i><div><h4>Email</h4><p>jnrten@gmail.com</p></div></div>
+        <div class="contact-item"><i class="fab fa-whatsapp"></i><div><h4>WhatsApp</h4><p>+263780809483</p></div></div>
+      </div>
+      <form class="contact-form"><input type="text" placeholder="Your Name"><input type="email" placeholder="Your Email"><textarea rows="4" placeholder="Your Message"></textarea><button type="submit" class="btn btn-primary">Send Message</button></form>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 JnrTen Tech Shop. Learn. Build. Create.</p>
+    <div class="footer-links"><a href="#shop">Shop</a> | <a href="#about">About</a> | <a href="#contact">Contact</a></div>
+  </footer>
+
+  <!-- hidden drawer / modal (just for structure) -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Cart drawer"><div class="drawer-head"><h3>Your Cart</h3><button class="drawer-close" id="drawerClose"><i class="fas fa-times"></i></button></div><div class="cart-items" id="cartItems"></div><div class="drawer-foot"><p>Subtotal: <strong id="cartSubtotal">$0.00</strong></p><button class="btn btn-primary" id="checkoutBtn">Checkout</button></div></aside>
+  <div class="quick-view-modal" id="quickViewModal" aria-hidden="true"><div class="quick-view-card"><button class="qv-close" id="qvClose"><i class="fas fa-times"></i></button><img id="qvImage" src="" alt=""><h3 id="qvTitle"></h3><p id="qvMeta"></p></div></div>
+  <!-- small script to make timer static exactly like pdf "22:51:55" -->
+  <script src="script.js"></script> 
+</body>
+</html>
