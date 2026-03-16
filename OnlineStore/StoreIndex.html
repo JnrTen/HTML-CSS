@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name = "viewport" content="width=device-width,initial-scale=1.0">
         <title>JnrTen Tech Shop | Premium Tech Products</title>
-        
+        <link rel="stylesheet" href="Style.css">
 
 
     </head>
@@ -14,13 +14,210 @@
                 <div class = "logo">
                     <img src="logo2.jpg" alt="JnrTen Tech Logo"> JnrTen Tech
                 </div>
-                <button>
-                    <nav class="nav-menu" id="navMenu">
-                        
-
-                    </nav>
+                <button class="menu-btn" aria-label="Toggle Menu">
+                    <i class="fas fa-bars"></i>
                 </button>
+                    <nav class="nav-menu" id="navMenu">
+                        <a href="#shop" class="nav-link active">Shop</a>
+                        <a href="#laptops" class="nav-link">Laptops</a>
+                        <a href="#phones" class="nav-link">Phones</a>
+                        <a href="#about" class="nav-link">About</a>
+                        <a href="#contact" class="nav-link">Contact</a>
+                    </nav>
+
+                    <div class="header-icons">
+                        <a href="#" class="wishlist-icon" aria-label="Wishlist">
+                            <i class="far fa-heart"></i>
+                            <span class="count-badge">0</span>
+                        </a>
+
+                        <a href="#" class="cart-icon" aria-label="Cart">
+                            <i class="fas fa-shopping-bag"></i>
+                            <span class="count-badge">0</span>
+                        </a>
+                    </div>
             </div>
         </header>
+        <div class="scroll-progress" id="scrollProgress"></div>
+
+        <div class="top-strip">
+            <i class="fas fa-truck"></i>Free Shipping over $100 &#9679; 30-day returns &#9679; Secure checkout
+        </div>
+
+        <section id="shop" class="section shop">
+            <div class="section-title">
+                <h2>Featured Products</h2>
+                <p>Best tech products handpicked for you</p>
+            </div>
+            <div class="flash-sale">
+                <i class="fas fa-bolt"></i>Flash Sale ends in <strong id="saleTimer">11:00:00</strong>
+            </div>
+            <div class="shop-tools">
+                <input id="searchInput" type="text" placeholder="Search featured products...">
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="laptop">Laptops</option>
+                    <option value="audio">Audio</option>
+                    <option value="wearable">Wearables</option>
+                    <option value="tablet">Tablets</option>
+                </select>
+                <select id="sortPrice">
+                    <option value="default">Sort: Featured</option>
+                     <option value="low">Price: Low to High</option>
+                      <option value="high">Price: High to Low</option>
+                </select>
+            </div>
+            <div class="products-grid" id="shopGrid">
+                <article class="product-card" data-category="laptop" data-price="999.99" data-discount="35">
+                 <img src="laptop.jpeg" alt="Laptop">
+                 <span class="tag">New</span>
+                 <h3>Pro Elitebook Laptop</h3>  
+                 <p>Intel i7 &#8226; 16GB RAM </p>
+                 <p class="price">$400</p>
+                 <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                 </div>
+                 <div class="card-actions">
+                    <button class="btn btn-ghost wish-btn" data-wish="Laptop">
+                        <i class="far fa-heart"></i>
+                  </button>
+                  <button class="btn btn-secondary" data-cart="Laptop">Add to Cart</button>
+                 </div>
+                </article>
+                                 <!--AUDIO SECTION-->
+                <article class="product-card" data-category="audio" data-price="15" data-discount="5">
+                 <img src="headphones.jpg" alt="Headphones">
+                 <span class="tag">Hot</span>
+                 <h3>P47 Wireless Headphones</h3>  
+                 <p>Moise Free &#8226; 20hrs+ </p>
+                 <p class="price">$15</p>
+                 <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                 </div>
+                 <div class="card-actions">
+                    <button class="btn btn-ghost wish-btn" data-wish="Headphones">
+                        <i class="far fa-heart"></i>
+                  </button>
+                  <button class="btn btn-secondary" data-cart="Headphones">Add to Cart</button>
+                 </div>
+                </article> 
+                                               <!--Wearable Article-->   
+                <article class="product-card" data-category="wearable" data-price="35" data-discount="5">
+                 <img src="wearable.jpg" alt="Smart Watch">
+                 <span class="tag">New</span>
+                 <h3>Smart Watch</h3>  
+                 <p>Fitness &#8226; 7 Days+ </p>
+                 <p class="price">$50</p>
+                 <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                 </div>
+                 <div class="card-actions">
+                    <button class="btn btn-ghost wish-btn" data-wish="Watch">
+                        <i class="far fa-heart"></i>
+                  </button>
+                  <button class="btn btn-secondary" data-cart="Watch">Add to Cart</button>
+                 </div>
+                </article>   
+                                                    <!--Tablets Article-->   
+                <article class="product-card" data-category="tablet" data-price="35" data-discount="5">
+                 <img src="tablet.jpg" alt="Tablet">
+                 <span class="tag">New</span>
+                 <h3>Pro Tablet V13</h3>  
+                 <p>Display &#8226; 8K Video </p>
+                 <p class="price">$120</p>
+                 <div class="stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                 </div>
+                 <div class="card-actions">
+                    <button class="btn btn-ghost wish-btn" data-wish="Tablet">
+                        <i class="far fa-heart"></i>
+                  </button>
+                  <button class="btn btn-secondary" data-cart="Tablet">Add to Cart</button>
+                 </div>
+                </article>                                                                           
+            </div>
+        </section>
+         
+                           <!--New Section for Other Products-->
+        <section id="laptops" class="section laptops">
+            <div class="section-title">
+                <h2>Laptops</h2>
+                <p>Powerful Laptops for Work and Creativity</p>
+            </div>
+            <div class="Products-grid">
+                <article class="product-card" data-category="laptop" data-price="999.99" data-discount="25">
+                    <img src="dell.jpeg" alt="Lattitude">
+                    <span class="tag">New</span>
+                    <h3>Intel i7 &#8226; 512GB SSD </h3>
+                    <p>Gaming Beast</p>
+                    <p class="price">$999.99</p>
+                    <div class="card-actions">
+                        <button class="btn btn-ghost wish-btn" data-wish="Lattitude">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button class="btn btn-secondary" data-cart="Lattitude">Add to Cart</button>
+                    </div>
+                </article>
+                <article class="product-card" data-category="laptop" data-price="999.99" data-discount="25">
+                    <img src="hpprobook.jpeg" alt="ProBook">
+                    <span class="tag">New</span>
+                    <h3>Intel i5 &#8226; 512GB SSD </h3>
+                    <p class="price">$999.99</p>
+                    <div class="card-actions">
+                        <button class="btn btn-ghost wish-btn" data-wish="Lattitude">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button class="btn btn-secondary" data-cart="ProBook">Add to Cart</button>
+                    </div>
+                </article>
+                <article class="product-card" data-category="laptop" data-price="999.99" data-discount="25">
+                    <img src="lenovo.jpeg" alt="ThinkPad">
+                    <span class="tag">New</span>
+                    <h3>Intel i7 &#8226; 512GB SSD </h3>
+                    <p class="price">$999.99</p>
+                    <div class="card-actions">
+                        <button class="btn btn-ghost wish-btn" data-wish="ThinkPad">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <button class="btn btn-secondary" data-cart="ThinkPad">Add to Cart</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section id="about" class="section about">
+            <div class="section-title">
+                <h2>About JnrTen Tech Shop</h2>
+                <p>Learn more about us</p>
+            </div>
+            <div class="about-wrap">
+                <article class="about-card about-intro">
+                    <h3>Who We Are?</h3>
+                    <p>JnrTen Technologies is a technology company 
+                        focused on developing innovative software solutions, 
+                        automation tools, and digital platforms that help businesses and
+                         individuals improve efficiency and productivity</p>
+                <h3>Our Mission</h3>
+                <p>To create reliable, intelligent, and affordable 
+                    technology solutions that empower businesses and individuals</p>
+                </article>
+            </div>
+        </section>
+
     </body>
 </html>
